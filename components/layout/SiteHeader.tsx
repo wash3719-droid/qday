@@ -24,7 +24,7 @@ export function SiteHeader({ xUrl }: { xUrl: string | null }) {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className={`wrap grid h-16 grid-cols-[auto_1fr_auto] items-center gap-6 ${platform ? "wrap-wide" : ""}`}>
-        <Link href="/" aria-label="QDAY home" className="text-fg" onClick={() => setOpen(false)}>
+        <Link href="/" aria-label="QuantDash home" className="text-fg" onClick={() => setOpen(false)}>
           <Wordmark />
         </Link>
 
@@ -46,7 +46,7 @@ export function SiteHeader({ xUrl }: { xUrl: string | null }) {
         <div className="flex items-center gap-2">
           <StatusIndicator />
           {xUrl && (
-            <a href={xUrl} target="_blank" rel="noopener noreferrer" aria-label="QDAY on X" className="hidden h-9 w-9 items-center justify-center rounded-sm text-[15px] font-medium text-muted hover:bg-raised hover:text-fg sm:flex">
+            <a href={xUrl} target="_blank" rel="noopener noreferrer" aria-label="QuantDash on X" className="hidden h-9 w-9 items-center justify-center rounded-sm text-[15px] font-medium text-muted hover:bg-raised hover:text-fg sm:flex">
               X
             </a>
           )}

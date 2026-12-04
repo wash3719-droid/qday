@@ -26,7 +26,7 @@ export async function reportPdf(r: ScanResult): Promise<Blob> {
   const footer = () => {
     const page = doc.getNumberOfPages();
     doc.setFont("helvetica", "normal").setFontSize(8).setTextColor(120);
-    doc.text(`QDAY QScan report | ${ascii(r.address)}`, M, H - 28, { maxWidth: CW - 60 });
+    doc.text(`QuantDash QScan report | ${ascii(r.address)}`, M, H - 28, { maxWidth: CW - 60 });
     doc.text(`Page ${page}`, W - M, H - 28, { align: "right" });
   };
   const ensure = (need: number) => {
@@ -71,10 +71,20 @@ export async function reportPdf(r: ScanResult): Promise<Blob> {
 
   // Branded header band
   doc.setFillColor(8, 9, 11).rect(0, 0, W, 78, "F");
-  doc.setDrawColor(245).setLineWidth(1.4).rect(M, 30, 13, 13);
-  doc.setDrawColor(145, 185, 232).setLineWidth(1.8).line(M + 9, 39, M + 17, 47);
-  doc.setFont("courier", "bold").setFontSize(15).setTextColor(245);
-  doc.text("Q D A Y", M + 26, 43);
+  try {
+    const blob = await (await fetch("/logo-mark.png")).blob();
+    const dataUrl = await new Promise<string>((resolve, reject) => {
+      const fr = new FileReader();
+      fr.onload = () => resolve(fr.result as string);
+      fr.onerror = () => reject(fr.error);
+      fr.readAsDataURL(blob);
+    });
+    doc.addImage(dataUrl, "PNG", M, 29, 20.25, 18);
+  } catch {
+    /* the report is still valid without the mark */
+  }
+  doc.setFont("helvetica", "bold").setFontSize(15).setTextColor(245);
+  doc.text("QuantDash", M + 28, 43.5);
   doc.setFont("courier", "normal").setFontSize(9).setTextColor(160);
   doc.text("QSCAN TECHNICAL REPORT", W - M, 42, { align: "right" });
   y = 112;
@@ -99,7 +109,7 @@ export async function reportPdf(r: ScanResult): Promise<Blob> {
   row("Scan timestamp", utc(r.scannedAt), true);
 
   heading("Supporting evidence");
-  for (const e of r.evidence) row(e.label + (e.verified ? " (checked by QDAY)" : ""), e.value, !!e.mono);
+  for (const e of r.evidence) row(e.label + (e.verified ? " (checked by QuantDash)" : ""), e.value, !!e.mono);
 
   heading("Why this classification was assigned");
   for (const p of r.explanation) para(p);

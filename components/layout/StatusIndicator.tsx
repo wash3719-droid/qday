@@ -79,7 +79,7 @@ export function StatusIndicator() {
                 ))}
               </ul>
               <p className="mt-3 border-t border-line pt-3 font-mono text-[11px] text-dim">
-                Probed {state.data.checkedAt.slice(11, 19)} UTC from the QDAY server
+                Probed {state.data.checkedAt.slice(11, 19)} UTC from the QuantDash server
               </p>
             </>
           ) : (

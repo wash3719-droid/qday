@@ -57,20 +57,20 @@ export async function reportPng(r: ScanResult): Promise<Blob> {
   ctx.fillStyle = accent;
   ctx.fillRect(0, 0, 8, H);
 
-  // Wordmark
-  ctx.strokeStyle = "#f4f4f5";
-  ctx.lineWidth = 3;
-  ctx.strokeRect(P + 2, 62, 24, 24);
-  ctx.strokeStyle = "#91b9e8";
-  ctx.lineWidth = 3.5;
-  ctx.beginPath();
-  ctx.moveTo(P + 18, 78);
-  ctx.lineTo(P + 32, 92);
-  ctx.stroke();
+  // Wordmark: the logo mark, then the name.
+  try {
+    const logo = new Image();
+    logo.src = "/logo-mark.png";
+    await logo.decode();
+    const lh = 34;
+    ctx.drawImage(logo, P, 56, (logo.naturalWidth / logo.naturalHeight) * lh, lh);
+  } catch {
+    /* the report is still valid without the mark */
+  }
   ctx.fillStyle = "#f4f4f5";
-  ctx.font = `500 26px ${mono}`;
+  ctx.font = `500 30px ${sans}`;
   ctx.textBaseline = "alphabetic";
-  ctx.fillText("Q D A Y", P + 46, 84);
+  ctx.fillText("QuantDash", P + 54, 84);
   ctx.fillStyle = "#8b929c";
   ctx.font = `400 20px ${mono}`;
   ctx.textAlign = "right";

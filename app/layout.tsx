@@ -6,7 +6,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 
 export const metadata: Metadata = {
-  title: { default: "QDAY: Preparing crypto for the quantum era", template: "%s | QDAY" },
+  title: { default: "QuantDash: Preparing crypto for the quantum era", template: "%s | QuantDash" },
   description:
     "Analyze cryptographic exposure, explore quantum computing threats, and access post-quantum security tools through one unified intelligence platform.",
 };

@@ -30,7 +30,7 @@ export function PeriodDemo() {
   const peaks = Array.from({ length: r }, (_, k) => (k * Q) / r);
 
   return (
-    <Frame path="qday / break" note="Live calculation, N = 15">
+    <Frame path="quantdash / break" note="Live calculation, N = 15">
       <div className="p-5 sm:p-7">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <span className="caption">Base a</span>

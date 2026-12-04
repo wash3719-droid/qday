@@ -11,7 +11,7 @@ const TYPE_INFO: Record<BitcoinScriptType, { label: string; description: string 
   p2wpkh: { label: "P2WPKH (native SegWit v0)", description: "Pay to witness public key hash. The address commits to HASH160 of one ECDSA public key." },
   p2wsh: { label: "P2WSH (native SegWit v0 script)", description: "Pay to witness script hash. The address commits to SHA-256 of a witness script." },
   p2tr: { label: "P2TR (Taproot, SegWit v1)", description: "Pay to Taproot. The address encodes a 32-byte Schnorr output public key directly." },
-  witness_unknown: { label: "Unknown witness program", description: "A SegWit address with a witness version or program length QDAY does not interpret." },
+  witness_unknown: { label: "Unknown witness program", description: "A SegWit address with a witness version or program length QuantDash does not interpret." },
 };
 
 const PUBKEY_RE = /^(?:0[23][0-9a-f]{64}|04[0-9a-f]{128})$/;
@@ -126,7 +126,7 @@ export function analyzeBitcoin(
           { label: `Public key (from ${reveal.via})`, value: reveal.keys[0], mono: true, verified: reveal.verified },
           { label: "Revealed in transaction", value: reveal.txid, mono: true, href: txLink(reveal.txid) },
         );
-        if (reveal.verified) explanation.push("QDAY hashed the revealed key with SHA-256 then RIPEMD-160 and confirmed the result equals the 20-byte hash encoded in this address.");
+        if (reveal.verified) explanation.push("QuantDash hashed the revealed key with SHA-256 then RIPEMD-160 and confirmed the result equals the 20-byte hash encoded in this address.");
       } else {
         limitations.push(`The source reports ${spent} spent output${spent === 1 ? "" : "s"}, but the spending transaction is not among the ${txs.length} most recent transactions retrieved, so the key itself is not shown. The classification rests on the spent-output count.`);
       }
@@ -169,8 +169,8 @@ export function analyzeBitcoin(
     } else if (spent > 0) {
       code = "insufficient_data";
       keyState = "unknown";
-      summary = "This address has spent, which reveals its script, but QDAY could not identify public keys in the data it retrieved.";
-      explanation.push("A script-hash spend always publishes the script. Whether that script contains ordinary public keys depends on the script, and either the spending transaction is outside the retrieved window or the script uses a form QDAY does not parse.");
+      summary = "This address has spent, which reveals its script, but QuantDash could not identify public keys in the data it retrieved.";
+      explanation.push("A script-hash spend always publishes the script. Whether that script contains ordinary public keys depends on the script, and either the spending transaction is outside the retrieved window or the script uses a form QuantDash does not parse.");
       if (spendTxid) evidence.unshift({ label: "Spending transaction", value: spendTxid, mono: true, href: txLink(spendTxid) });
     } else {
       code = "not_observed";
@@ -184,8 +184,8 @@ export function analyzeBitcoin(
   } else {
     code = "insufficient_data";
     keyState = "unknown";
-    summary = "QDAY does not interpret this witness version, so it cannot say whether a public key is exposed.";
-    explanation.push(`This is a SegWit address with witness version ${parsed.witnessVersion}. No standard spending rules that QDAY supports are defined for it.`);
+    summary = "QuantDash does not interpret this witness version, so it cannot say whether a public key is exposed.";
+    explanation.push(`This is a SegWit address with witness version ${parsed.witnessVersion}. No standard spending rules that QuantDash supports are defined for it.`);
   }
 
   explanation.push(NOT_EXPLOITABLE_TODAY, NO_PQ_CLAIM);

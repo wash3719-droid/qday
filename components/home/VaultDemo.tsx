@@ -73,7 +73,7 @@ export function VaultDemo() {
         })}
       </ol>
 
-      <Frame path="qday / vault" note="Runs locally in this tab" className="mt-5">
+      <Frame path="quantdash / vault" note="Runs locally in this tab" className="mt-5">
         <div className="grid md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
           <div className="border-b border-line p-5 sm:p-6 md:border-b-0 md:border-r">
             <p className="caption">Message</p>

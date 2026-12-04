@@ -27,7 +27,7 @@ export interface EvidenceItem {
   /** Render the value in monospace (hashes, keys, counts). */
   mono?: boolean;
   href?: string;
-  /** True when QDAY re-derived this value itself (e.g. hashed a revealed key back to the address). */
+  /** True when QuantDash re-derived this value itself (e.g. hashed a revealed key back to the address). */
   verified?: boolean;
 }
 

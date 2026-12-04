@@ -5,4 +5,4 @@ export const METHODOLOGY = [
 ];
 
 export const REPORT_DISCLAIMER =
-  "QDAY is an unaudited educational and research platform. Its tools do not guarantee wallet security, predict the arrival of cryptographically relevant quantum computers, or provide financial advice.";
+  "QuantDash is an unaudited educational and research platform. Its tools do not guarantee wallet security, predict the arrival of cryptographically relevant quantum computers, or provide financial advice.";

@@ -24,7 +24,7 @@ function Row({ k, children }: { k: string; children: React.ReactNode }) {
 export function ScanPreview() {
   const pct = (n: number) => `${(n / SNAPSHOT.received) * 100}%`;
   return (
-    <Frame path="qday / scan" note="Captured scan, 4 Dec 2026">
+    <Frame path="quantdash / scan" note="Captured scan, 4 Dec 2026">
       <div className="grid lg:grid-cols-[minmax(0,1fr)_260px]">
         <div className="p-5 sm:p-7">
           <p className="caption">Exposure classification</p>

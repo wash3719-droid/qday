@@ -70,7 +70,7 @@ export function KeyPathDiagram({ result }: { result: ScanResult }) {
             ? "There is no key path to attack here. Exposure depends on the accounts that control this one."
             : result.keyState === "hashed"
               ? "With the key unpublished, an attacker would first have to invert a hash function, which Shor's algorithm does not do."
-              : "QDAY could not place the public key on this path from the data it retrieved."}
+              : "QuantDash could not place the public key on this path from the data it retrieved."}
       </figcaption>
     </figure>
   );

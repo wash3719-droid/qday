@@ -8,7 +8,7 @@ const KIND = { estimate: "Estimate", standard: "Standard", hardware: "Hardware",
 export function RadarPreview() {
   const rows = [...TIMELINE].reverse().slice(0, 7);
   return (
-    <Frame path="qday / radar" note={`Curated milestones, reviewed ${REVIEWED_ON}`}>
+    <Frame path="quantdash / radar" note={`Curated milestones, reviewed ${REVIEWED_ON}`}>
       <div className="grid lg:grid-cols-[minmax(0,1fr)_300px]">
         <ol>
           {rows.map((t) => (

@@ -5,7 +5,7 @@ import { CATEGORY_RULES, SOURCES, type SourceDef } from "./sources";
 
 export const RADAR_TTL_MS = 20 * 60_000;
 const TIMEOUT_MS = 10_000;
-const UA = "QDAY-QRadar/0.1 (quantum intelligence feed reader)";
+const UA = "QuantDash-QRadar/0.1 (quantum intelligence feed reader)";
 
 const parser = new XMLParser({ ignoreAttributes: false, attributeNamePrefix: "@_", textNodeName: "#text", trimValues: true, processEntities: true, htmlEntities: true });
 

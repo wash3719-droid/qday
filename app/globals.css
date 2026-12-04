@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* QDAY design tokens. Everything visual reads from here. */
+/* QuantDash design tokens. Everything visual reads from here. */
 @theme {
   --color-bg: #08090b;
   --color-panel: #101216;

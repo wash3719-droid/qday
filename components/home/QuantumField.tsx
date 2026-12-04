@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * QDAY's signature visual: a procedural probability-field instrument.
+ * QuantDash's signature visual: a procedural probability-field instrument.
  * Particles are sampled from cos²(mθ) angular densities on concentric shells and morph between
  * four configurations. It is a conceptual illustration and does not show measured data.
  */

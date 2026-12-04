@@ -93,7 +93,7 @@ export function ScanWorkspace() {
         }
       } catch (err) {
         if ((err as Error).name === "AbortError") return;
-        failAt("Could not reach QDAY", "The scan request did not complete. Check your connection and try again. No result is shown.");
+        failAt("Could not reach QuantDash", "The scan request did not complete. Check your connection and try again. No result is shown.");
       }
     });
     return () => ctrl.abort();

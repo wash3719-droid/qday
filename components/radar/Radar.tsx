@@ -60,7 +60,7 @@ export function Radar() {
       <div className="rounded-md border border-line bg-panel p-6" aria-busy="true">
         <p className="text-[14px]">Retrieving sources</p>
         <div className="mt-4 h-px overflow-hidden bg-line"><div className="q-sweep h-px w-1/4 bg-accent" /></div>
-        <p className="mt-4 text-[12px] text-dim">Eleven feeds are requested by the QDAY server. The first load can take up to ten seconds.</p>
+        <p className="mt-4 text-[12px] text-dim">Eleven feeds are requested by the QuantDash server. The first load can take up to ten seconds.</p>
       </div>
     );
   }

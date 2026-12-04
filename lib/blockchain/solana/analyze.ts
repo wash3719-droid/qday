@@ -126,7 +126,7 @@ export function analyzeSolana(parsed: ParsedSolana, f: SolanaFacts): Omit<ScanRe
     code = "insufficient_data";
     keyState = "unknown";
     addressType = { code: "none", label: "No account on-chain", description: "The address is a valid curve point, but no account currently exists there." };
-    summary = "No account exists at this address, so QDAY cannot tell whether it is a wallet. If it is, the address itself is the public key.";
+    summary = "No account exists at this address, so QuantDash cannot tell whether it is a wallet. If it is, the address itself is the public key.";
     explanation.push("Solana removes accounts that hold no lamports. An empty address may be an unused wallet, a wallet that was emptied, or a closed program-owned account. The chain state does not say which.");
     algorithm = { name: "Ed25519, if this is a wallet", detail: "Edwards-curve signatures over Curve25519" };
   } else if (acct.executable) {

@@ -6,7 +6,7 @@ import { SOURCES } from "@/lib/intelligence/sources";
 export const metadata: Metadata = { title: "Documentation" };
 
 const SECTIONS = [
-  { id: "what", t: "What QDAY is" },
+  { id: "what", t: "What QuantDash is" },
   { id: "fundamentals", t: "Quantum fundamentals" },
   { id: "shor", t: "Shor's algorithm" },
   { id: "classifications", t: "QScan classifications" },
@@ -53,15 +53,15 @@ export default function Page() {
           <p className="mt-4 rounded-sm border border-line-strong bg-panel p-4 text-[14px] text-fg">{DISCLAIMER}</p>
         </div>
 
-        <H id="what">What QDAY is</H>
-        <p>QDAY is a set of four tools for understanding how quantum computing relates to cryptocurrency security.</p>
+        <H id="what">What QuantDash is</H>
+        <p>QuantDash is a set of four tools for understanding how quantum computing relates to cryptocurrency security.</p>
         <List items={[
           <><strong><Link href="/scan" className="hover:text-accent-hi">QScan</Link></strong> checks whether the public key behind a Bitcoin, Ethereum or Solana address has already been published.</>,
           <><strong><Link href="/break" className="hover:text-accent-hi">QBreak</Link></strong> runs classical factoring and a simulation of Shor&apos;s algorithm on small numbers.</>,
           <><strong><Link href="/vault" className="hover:text-accent-hi">QVault</Link></strong> encrypts messages and files in the browser with a post-quantum key exchange.</>,
           <><strong><Link href="/radar" className="hover:text-accent-hi">QRadar</Link></strong> collects sourced developments in quantum computing and post-quantum cryptography.</>,
         ]} />
-        <p>None of them needs an account, a wallet connection, a signature, a deposit or the $QDAY token.</p>
+        <p>None of them needs an account, a wallet connection, a signature, a deposit or a token.</p>
 
         <H id="fundamentals">Quantum fundamentals</H>
         <p>A classical bit is 0 or 1. A <strong>qubit</strong> can be in a superposition of both, described by two complex numbers called amplitudes. A register of n qubits is described by 2ⁿ amplitudes at once. Quantum gates change those amplitudes, and a measurement returns a single ordinary bit string with probability given by the squared size of its amplitude.</p>
@@ -73,7 +73,7 @@ export default function Page() {
         <p>To factor N, choose a number a that shares no factor with N and look at the sequence a⁰, a¹, a², … modulo N. It repeats with some period r. If r is even and a^(r/2) is not −1 modulo N, then gcd(a^(r/2) − 1, N) and gcd(a^(r/2) + 1, N) are factors of N.</p>
         <p>Everything except finding r is easy on a classical computer. The quantum part prepares a superposition over many exponents x, computes a^x mod N on all of them, and applies a quantum Fourier transform. The transform concentrates probability on values close to multiples of Q / r, where Q is the size of the register. Measuring gives one such value, and continued fractions recover r from it.</p>
         <p>The same period-finding idea solves the <strong>elliptic-curve discrete logarithm problem</strong>: given a public key, find the private key. That is the version relevant to Bitcoin, Ethereum and Solana, and it is why a published public key matters.</p>
-        <p>No publicly known machine can run Shor&apos;s algorithm at cryptographic sizes. Published estimates for RSA-2048 have fallen from about 20 million noisy qubits (<A href="https://arxiv.org/abs/1905.09749">Gidney and Ekerå, 2019</A>) to under one million (<A href="https://arxiv.org/abs/2505.15917">Gidney, 2025</A>). QDAY does not predict when such a machine will exist.</p>
+        <p>No publicly known machine can run Shor&apos;s algorithm at cryptographic sizes. Published estimates for RSA-2048 have fallen from about 20 million noisy qubits (<A href="https://arxiv.org/abs/1905.09749">Gidney and Ekerå, 2019</A>) to under one million (<A href="https://arxiv.org/abs/2505.15917">Gidney, 2025</A>). QuantDash does not predict when such a machine will exist.</p>
 
         <H id="classifications">QScan classifications</H>
         <p>QScan does not produce a risk score. It reports one of five classifications and shows the data that supports it.</p>
@@ -121,6 +121,7 @@ export default function Page() {
           <><strong>Randomness:</strong> <code>crypto.getRandomValues</code>.</>,
         ]} />
         <p>Every package uses a fresh encapsulation, so an AES key is never used with more than one nonce. A wrong private key or any change to a package fails authentication, and nothing is decrypted. ML-KEM rejects a wrong key implicitly, so QVault cannot tell those two cases apart.</p>
+        <p>The format identifiers below keep the original name of the platform, QDAY, so that existing packages stay readable.</p>
         <p><strong>Package format v1.</strong> <code>&quot;QDAY&quot;</code> (4 bytes), version (1), suite (1), reserved (2), ML-KEM ciphertext (1,088), salt (32), nonce (12), then ciphertext and tag. The plaintext is a 4-byte big-endian length, JSON metadata, then the content. Text messages are the same bytes, base64-encoded between <code>-----BEGIN QDAY VAULT MESSAGE-----</code> and the matching END line. Key files are JSON with <code>format</code>, <code>version</code>, <code>type</code>, <code>algorithm</code> and a base64 <code>key</code>.</p>
         <p>QVault provides confidentiality and integrity. It does not sign packages, so it does not prove who sent one, and it has no forward secrecy. Exported private key files are not password-protected.</p>
 
@@ -145,14 +146,14 @@ export default function Page() {
           "QBreak is a teaching model limited to 10-bit numbers. It says nothing about how long a real attack would take.",
           "QVault runs in a browser, with the limits described under security disclosures.",
           "QRadar depends on third-party feeds and inherits their errors and delays. Keyword categories can be wrong. Curated milestones can be out of date.",
-          "QDAY depends on third-party data providers and inherits their rate limits and outages.",
+          "QuantDash depends on third-party data providers and inherits their rate limits and outages.",
           "Rate limiting and caching are held in server memory and are per instance.",
         ]} />
 
         <H id="privacy">Privacy</H>
         <List items={[
-          "QDAY has no accounts, cookies, analytics or third-party scripts. Fonts are served from the same site.",
-          "QScan: the address you scan is sent to the QDAY server, which queries data providers on your behalf. Those providers see the server, not your browser. Scan history is not stored; results sit in a 60-second memory cache.",
+          "QuantDash has no accounts, cookies, analytics or third-party scripts. Fonts are served from the same site.",
+          "QScan: the address you scan is sent to the QuantDash server, which queries data providers on your behalf. Those providers see the server, not your browser. Scan history is not stored; results sit in a 60-second memory cache.",
           "QBreak and QVault run entirely in your browser. Keys, messages and files are not transmitted, and private keys are not written to browser storage.",
           "QRadar requests the same feed for everyone and sends no user data to the sources.",
           "Sharing a scan on X opens x.com with a link that contains the scanned address. Nothing is sent until you post.",
@@ -161,11 +162,11 @@ export default function Page() {
 
         <H id="security">Security disclosures</H>
         <List items={[
-          <><strong>Unaudited.</strong> No part of QDAY has been independently audited, including QVault and its use of cryptographic libraries.</>,
+          <><strong>Unaudited.</strong> No part of QuantDash has been independently audited, including QVault and its use of cryptographic libraries.</>,
           <><strong>Browser cryptography.</strong> QVault&apos;s code is delivered by the server on each visit, so its security depends on that delivery and on the device. Extensions and malware can read page memory, and JavaScript cannot guarantee that secrets are erased from memory.</>,
           <><strong>Content security policy.</strong> The site restricts scripts, connections and frames to its own origin, but allows inline scripts and styles, which the framework requires in this configuration.</>,
           <><strong>Not a guarantee.</strong> QVault is not unbreakable and is not guaranteed to resist future quantum or classical attacks. QScan does not certify that any wallet is safe.</>,
-          <><strong>Token.</strong> $QDAY is not required to use any tool, and this site publishes no price, contract address or listing information for it.</>,
+          <><strong>Token.</strong> No token is required to use any tool, and this site publishes no price, contract address or listing information for one.</>,
         ]} />
         <p className="rounded-sm border border-line-strong bg-panel p-4 text-[14px] text-fg">{DISCLAIMER}</p>
       </div>

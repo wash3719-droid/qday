@@ -6,7 +6,7 @@ export const NOT_EXPLOITABLE_TODAY =
   "An exposed public key is not a broken key. Deriving a private key from a public key would take a fault-tolerant quantum computer running Shor's algorithm at a scale that has not been publicly demonstrated. This classification describes what an attacker with such a machine could start from, not a present-day vulnerability.";
 
 export const NO_PQ_CLAIM =
-  "QDAY found no verifiable post-quantum signature scheme protecting this address, so it makes no post-quantum protection claim.";
+  "QuantDash found no verifiable post-quantum signature scheme protecting this address, so it makes no post-quantum protection claim.";
 
 export function toHex(bytes: Uint8Array): string {
   return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");

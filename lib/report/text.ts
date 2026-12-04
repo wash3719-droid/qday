@@ -4,7 +4,7 @@ import { utc } from "@/lib/format";
 /** Plain-text summary of a scan, used by "Copy results". */
 export function reportText(r: ScanResult): string {
   return [
-    "QDAY QScan report",
+    "QuantDash QScan report",
     `Address: ${r.address}`,
     `Network: ${NETWORK_LABEL[r.network]}`,
     `Address type: ${r.addressType.label}`,
@@ -20,7 +20,7 @@ export function reportText(r: ScanResult): string {
     `Sources: ${r.sources.map((s) => s.name).join("; ")}`,
     `Scanned: ${utc(r.scannedAt)}`,
     "",
-    "Public-key exposure is not present-day exploitability. QDAY is an unaudited educational and research platform.",
+    "Public-key exposure is not present-day exploitability. QuantDash is an unaudited educational and research platform.",
   ]
     .filter((l) => l !== null)
     .join("\n");

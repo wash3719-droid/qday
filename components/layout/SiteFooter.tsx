@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Wordmark } from "./Wordmark";
 
 export const DISCLAIMER =
-  "QDAY is an unaudited educational and research platform. Its tools do not guarantee wallet security, predict the arrival of cryptographically relevant quantum computers, or provide financial advice.";
+  "QuantDash is an unaudited educational and research platform. Its tools do not guarantee wallet security, predict the arrival of cryptographically relevant quantum computers, or provide financial advice.";
 
 const COLS = [
   { t: "Platform", l: [["QScan", "/scan"], ["QBreak", "/break"], ["QVault", "/vault"], ["QRadar", "/radar"]] },

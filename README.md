@@ -1,8 +1,8 @@
-# QDAY
+# QuantDash
 
 Preparing crypto for the quantum era. A quantum-security and intelligence platform for cryptocurrency.
 
-> QDAY is an unaudited educational and research platform. Its tools do not guarantee wallet security, predict the arrival of cryptographically relevant quantum computers, or provide financial advice.
+> QuantDash is an unaudited educational and research platform. Its tools do not guarantee wallet security, predict the arrival of cryptographically relevant quantum computers, or provide financial advice.
 
 ## What is built
 

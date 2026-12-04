@@ -68,7 +68,7 @@ export function ResultView({ result: r }: { result: ScanResult }) {
   const [showAll, setShowAll] = useState(false);
   const [exporting, setExporting] = useState<"pdf" | "png" | null>(null);
   const [exportError, setExportError] = useState<string | null>(null);
-  const fileBase = `qday-qscan-${r.network}-${safeName(r.address).slice(0, 16)}`;
+  const fileBase = `quantdash-qscan-${r.network}-${safeName(r.address).slice(0, 16)}`;
 
   async function exportAs(kind: "pdf" | "png") {
     setExporting(kind);
@@ -87,7 +87,7 @@ export function ResultView({ result: r }: { result: ScanResult }) {
     const url = new URL("/scan", window.location.origin);
     url.searchParams.set("address", r.address);
     url.searchParams.set("network", r.network);
-    const text = `QDAY QScan: ${r.classification.label} for this ${r.network === "bitcoin" ? "Bitcoin" : r.network === "ethereum" ? "Ethereum" : "Solana"} address. Exposure is not present-day exploitability.`;
+    const text = `QuantDash QScan: ${r.classification.label} for this ${r.network === "bitcoin" ? "Bitcoin" : r.network === "ethereum" ? "Ethereum" : "Solana"} address. Exposure is not present-day exploitability.`;
     const intent = `https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url.toString())}`;
     window.open(intent, "_blank", "noopener,noreferrer");
   }
@@ -193,7 +193,7 @@ export function ResultView({ result: r }: { result: ScanResult }) {
               {e.verified && (
                 <span className="mt-1 flex items-center gap-1.5 text-[12px] text-ok">
                   <ShieldCheck size={13} aria-hidden="true" />
-                  Checked by QDAY against the address
+                  Checked by QuantDash against the address
                 </span>
               )}
             </Row>
@@ -266,7 +266,7 @@ export function ResultView({ result: r }: { result: ScanResult }) {
         </Disclosure>
         <Disclosure title="How QScan classifies addresses">
           <p>QScan reads public chain data and reports one of five classifications. It assigns a classification only when retrieved data supports it, and it does not produce numerical risk scores.</p>
-          <p><strong className="font-medium text-fg">Public Key Exposed</strong> means the key is on-chain or encoded in the address. <strong className="font-medium text-fg">Public Key Not Observed</strong> means QDAY found no publication of the key in the data it checked. <strong className="font-medium text-fg">Insufficient Data</strong> and <strong className="font-medium text-fg">Not Applicable</strong> are used when the data cannot settle the question or the address has no key. <strong className="font-medium text-fg">Post-Quantum Protection Verified</strong> is reserved for addresses with verifiable post-quantum signatures; QScan does not currently assign it on any supported network.</p>
+          <p><strong className="font-medium text-fg">Public Key Exposed</strong> means the key is on-chain or encoded in the address. <strong className="font-medium text-fg">Public Key Not Observed</strong> means QuantDash found no publication of the key in the data it checked. <strong className="font-medium text-fg">Insufficient Data</strong> and <strong className="font-medium text-fg">Not Applicable</strong> are used when the data cannot settle the question or the address has no key. <strong className="font-medium text-fg">Post-Quantum Protection Verified</strong> is reserved for addresses with verifiable post-quantum signatures; QScan does not currently assign it on any supported network.</p>
         </Disclosure>
       </section>
       </aside>

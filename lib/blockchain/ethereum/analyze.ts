@@ -114,9 +114,9 @@ export function analyzeEthereum(parsed: ParsedEthereum, f: EthereumFacts): Omit<
           { label: "Public key (recovered from signature)", value: f.recovered.publicKey, mono: true, verified: true },
           { label: "Recovered from transaction", value: f.recovered.txHash, mono: true, href: txUrl(f.recovered.txHash) },
         );
-        explanation.push("QDAY rebuilt the signed payload of the transaction above, ran ECDSA public-key recovery on its signature, and confirmed that the Keccak-256 hash of the recovered key ends in this address.");
+        explanation.push("QuantDash rebuilt the signed payload of the transaction above, ran ECDSA public-key recovery on its signature, and confirmed that the Keccak-256 hash of the recovered key ends in this address.");
       } else {
-        limitations.push("The nonce shows this account has signed, but QDAY did not retrieve a transaction to recover the key from in this scan, so the key itself is not shown.");
+        limitations.push("The nonce shows this account has signed, but QuantDash did not retrieve a transaction to recover the key from in this scan, so the key itself is not shown.");
       }
       explanation.push(
         "An Ethereum address is the last 20 bytes of the Keccak-256 hash of a public key. That hides the key only until the account signs. ECDSA signatures on secp256k1 allow anyone to compute the signer's public key from the signature and the signed message.",
@@ -131,7 +131,7 @@ export function analyzeEthereum(parsed: ParsedEthereum, f: EthereumFacts): Omit<
         "The nonce comes from current chain state through an RPC node, not from a paged transaction list, so a nonce of 0 is a complete answer for mainnet transactions.",
       );
       limitations.push(
-        "The same key controls this address on every EVM chain. A transaction on a rollup or sidechain would expose it, and QDAY checks Ethereum mainnet only.",
+        "The same key controls this address on every EVM chain. A transaction on a rollup or sidechain would expose it, and QuantDash checks Ethereum mainnet only.",
         "Off-chain signatures (token permits, sign-in messages, order signatures) also reveal the key and may have been published by a third party.",
       );
     }
