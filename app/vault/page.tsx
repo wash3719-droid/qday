@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { PlatformShell } from "@/components/layout/PlatformShell";
 import { Vault } from "@/components/vault/Vault";
 
 export const metadata: Metadata = {
@@ -20,16 +21,8 @@ const LAYOUT = [
 
 export default function Page() {
   return (
-    <div className="wrap py-10 md:py-14">
-      <p className="caption">Post-quantum encryption</p>
-      <h1 className="mt-3 text-[30px] font-medium leading-tight tracking-tight">QVault</h1>
-      <p className="mt-3 max-w-[66ch] text-[15px] text-muted">
-        Encrypt messages and files to a post-quantum public key. Keys are generated and used in this browser tab, and nothing you type, load or produce here is sent to a server.
-      </p>
-      <div className="mt-8">
-        <Vault />
-      </div>
-
+    <PlatformShell label="Post-quantum encryption" title="QVault" intro="Encrypt messages and files to a post-quantum public key. Keys are generated and used in this browser tab, and nothing you type, load or produce here is sent to a server.">
+      <Vault />
       <section className="mt-14 grid gap-x-12 gap-y-10 border-t border-line pt-10 lg:grid-cols-2" aria-label="How QVault works">
         <div>
           <h2 className="text-[16px] font-medium">What stays on your device</h2>
@@ -82,6 +75,6 @@ export default function Page() {
           </p>
         </div>
       </section>
-    </div>
+    </PlatformShell>
   );
 }

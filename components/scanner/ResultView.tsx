@@ -59,7 +59,7 @@ function Disclosure({ title, defaultOpen, children }: { title: string; defaultOp
   );
 }
 
-const BTN = "inline-flex h-9 items-center gap-2 rounded-sm border border-line-strong px-3 text-[13px] text-fg hover:bg-raised disabled:cursor-wait disabled:opacity-60";
+const BTN = "btn-ghost inline-flex h-9 items-center gap-2 rounded-sm px-3 text-[13px] disabled:cursor-wait disabled:opacity-60";
 
 const DIR_LABEL = { in: "In", out: "Out", self: "Self", unknown: "—" } as const;
 
@@ -107,15 +107,24 @@ export function ResultView({ result: r }: { result: ScanResult }) {
   }
 
   return (
-    <article aria-label="Scan result" className="space-y-8">
-      <header className="relative overflow-hidden rounded-md border border-line bg-panel">
+    <article aria-label="Scan result" className="grid gap-x-10 gap-y-8 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <div className="min-w-0 space-y-8">
+      <header className="relative overflow-hidden rounded-lg border border-line bg-panel">
         <span className={`absolute inset-y-0 left-0 w-[3px] ${tone.bar}`} aria-hidden="true" />
         <div className="p-5 pl-6 md:p-7 md:pl-8">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="caption">Exposure classification</p>
-              <p className={`mt-2 text-[26px] font-medium leading-tight tracking-tight ${tone.text}`}>{r.classification.label}</p>
+              <p className={`title mt-3 text-[30px] md:text-[40px] ${tone.text}`}>{r.classification.label}</p>
             </div>
+          </div>
+          {exportError && <p role="alert" className="mt-3 text-[13px] text-bad">{exportError}</p>}
+          <p className="mt-3 max-w-[70ch] text-[15px] leading-relaxed text-fg">{r.summary}</p>
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4">
+            <NetworkTag network={r.network} />
+            <span className="min-w-0 break-all font-mono text-[13px] text-fg">{r.address}</span>
+          </div>
+          <div className="mt-5 border-t border-line pt-4">
             <div className="flex flex-wrap gap-2" role="group" aria-label="Export this report">
               <button type="button" onClick={() => exportAs("pdf")} disabled={exporting !== null} className={BTN}>
                 <FileText size={14} aria-hidden="true" />
@@ -135,16 +144,9 @@ export function ResultView({ result: r }: { result: ScanResult }) {
               </button>
             </div>
           </div>
-          {exportError && <p role="alert" className="mt-3 text-[13px] text-bad">{exportError}</p>}
-          <p className="mt-3 max-w-[70ch] text-[15px] leading-relaxed text-fg">{r.summary}</p>
-          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-line pt-4">
-            <NetworkTag network={r.network} />
-            <span className="min-w-0 break-all font-mono text-[13px] text-fg">{r.address}</span>
-          </div>
         </div>
       </header>
 
-      <div className="grid gap-8 lg:grid-cols-[1fr_340px]">
         <Section title="Account">
           <dl>
             <Row k="Address type">
@@ -178,11 +180,6 @@ export function ResultView({ result: r }: { result: ScanResult }) {
             </Row>
           </dl>
         </Section>
-
-        <Section title="Key path">
-          <KeyPathDiagram result={r} />
-        </Section>
-      </div>
 
       <Section title="Supporting evidence" aside="Values retrieved or derived during this scan">
         <dl>
@@ -246,6 +243,12 @@ export function ResultView({ result: r }: { result: ScanResult }) {
         )}
       </Section>
 
+      </div>
+
+      <aside aria-label="Technical explanation" className="min-w-0 space-y-8">
+        <Section title="Key path">
+          <KeyPathDiagram result={r} />
+        </Section>
       <section className="border-t border-line">
         <Disclosure title="Why this classification was assigned" defaultOpen>
           {r.explanation.map((p) => <p key={p}>{p}</p>)}
@@ -266,6 +269,7 @@ export function ResultView({ result: r }: { result: ScanResult }) {
           <p><strong className="font-medium text-fg">Public Key Exposed</strong> means the key is on-chain or encoded in the address. <strong className="font-medium text-fg">Public Key Not Observed</strong> means QDAY found no publication of the key in the data it checked. <strong className="font-medium text-fg">Insufficient Data</strong> and <strong className="font-medium text-fg">Not Applicable</strong> are used when the data cannot settle the question or the address has no key. <strong className="font-medium text-fg">Post-Quantum Protection Verified</strong> is reserved for addresses with verifiable post-quantum signatures; QScan does not currently assign it on any supported network.</p>
         </Disclosure>
       </section>
+      </aside>
     </article>
   );
 }

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PlatformShell } from "@/components/layout/PlatformShell";
 import { Simulator } from "@/components/simulator/Simulator";
 
 export const metadata: Metadata = {
@@ -39,15 +40,8 @@ const NOTES = [
 
 export default function Page() {
   return (
-    <div className="wrap py-10 md:py-14">
-      <p className="caption">Quantum cryptography simulator</p>
-      <h1 className="mt-3 text-[30px] font-medium leading-tight tracking-tight">QBreak</h1>
-      <p className="mt-3 max-w-[66ch] text-[15px] text-muted">
-        Factor a small number two ways: by classical trial division, and with a simulation of Shor&apos;s period-finding algorithm. Everything runs in your browser and every log line comes from the code as it executes.
-      </p>
-      <div className="mt-8">
-        <Simulator />
-      </div>
+    <PlatformShell label="Quantum cryptography simulator" title="QBreak" intro="Factor a small number two ways: by classical trial division, and with a simulation of Shor's period-finding algorithm. Everything runs in your browser, and every log line comes from the code as it executes.">
+      <Simulator />
       <section className="mt-14 grid gap-x-12 gap-y-9 border-t border-line pt-10 md:grid-cols-2" aria-label="Explanations">
         {NOTES.map((s) => (
           <div key={s.t}>
@@ -58,6 +52,6 @@ export default function Page() {
           </div>
         ))}
       </section>
-    </div>
+    </PlatformShell>
   );
 }

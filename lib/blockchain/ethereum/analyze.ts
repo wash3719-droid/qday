@@ -35,7 +35,7 @@ export function delegationTarget(code: Hex | undefined): string | null {
   return c.startsWith("0xef0100") && c.length === 48 ? `0x${c.slice(8)}` : null;
 }
 
-export async function fetchEthereumFacts(parsed: ParsedEthereum): Promise<EthereumFacts> {
+export async function fetchEthereumFacts(parsed: ParsedEthereum, onRetrieved: () => void = () => {}): Promise<EthereumFacts> {
   const client = ethereumClient();
   const address = parsed.address;
   let balanceWei: bigint, code: Hex | undefined, nonce: number;
@@ -59,6 +59,8 @@ export async function fetchEthereumFacts(parsed: ParsedEthereum): Promise<Ethere
   } catch (err) {
     historyError = (err as Error)?.message || "The block explorer did not respond.";
   }
+
+  onRetrieved();
 
   let recovered: EthereumFacts["recovered"] = null;
   if (!isContract && history?.outgoing) {

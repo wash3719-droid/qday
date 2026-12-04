@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ExternalLink } from "lucide-react";
+import { PlatformShell } from "@/components/layout/PlatformShell";
 import { Radar } from "@/components/radar/Radar";
 import { NetworkTag } from "@/components/ui/NetworkTag";
 import { HARDWARE, READINESS, REVIEWED_ON, TIMELINE, type SourceLink } from "@/lib/intelligence/milestones";
@@ -22,16 +23,8 @@ const KIND = { estimate: "Resource estimate", standard: "Standard", hardware: "H
 
 export default function Page() {
   return (
-    <div className="wrap py-10 md:py-14">
-      <p className="caption">Quantum intelligence</p>
-      <h1 className="mt-3 text-[30px] font-medium leading-tight tracking-tight">QRadar</h1>
-      <p className="mt-3 max-w-[68ch] text-[15px] text-muted">
-        Developments in quantum computing and post-quantum cryptography that bear on cryptocurrency. The feed is retrieved live from named sources and every item links to the original.
-      </p>
-
-      <div className="mt-8">
-        <Radar />
-      </div>
+    <PlatformShell label="Quantum intelligence" title="QRadar" intro="Developments in quantum computing and post-quantum cryptography that bear on cryptocurrency. The feed is retrieved live from named sources, and every item links to the original.">
+      <Radar />
 
       <section className="mt-16 border-t border-line pt-10" aria-labelledby="readiness">
         <div className="flex flex-wrap items-baseline justify-between gap-3">
@@ -110,6 +103,6 @@ export default function Page() {
           ))}
         </ol>
       </section>
-    </div>
+    </PlatformShell>
   );
 }

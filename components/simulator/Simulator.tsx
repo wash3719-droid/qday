@@ -141,8 +141,9 @@ export function Simulator() {
 
   return (
     <div className="space-y-8">
+      <div className="grid gap-6 xl:grid-cols-[264px_minmax(0,1fr)] 2xl:grid-cols-[272px_minmax(0,1fr)_minmax(0,410px)]">
       {/* Controls */}
-      <section aria-label="Parameters" className="grid gap-px overflow-hidden rounded-md border border-line bg-line lg:grid-cols-[1.2fr_1fr]">
+      <section aria-label="Parameters" className="grid gap-px self-start overflow-hidden rounded-lg border border-line bg-line md:grid-cols-2 xl:sticky xl:top-24 xl:grid-cols-1">
         <div className="bg-bg p-5">
           <p className="caption">Demonstration modulus</p>
           <p className="mt-2 font-mono text-[30px] leading-none tracking-tight">N = {N.toLocaleString("en-US")}</p>
@@ -177,7 +178,7 @@ export function Simulator() {
                 ["shor", "Shor's algorithm (simulated)"],
               ] as const).map(([id, label]) => (
                 <label key={id} className={`flex cursor-pointer items-center gap-2.5 rounded-sm border px-3 py-2 text-[13px] ${algo === id ? "border-line-strong bg-raised" : "border-transparent text-muted hover:text-fg"}`}>
-                  <input type="radio" name="algo" value={id} checked={algo === id} onChange={() => setAlgo(id)} disabled={running} className="accent-[#2f6bff]" />
+                  <input type="radio" name="algo" value={id} checked={algo === id} onChange={() => setAlgo(id)} disabled={running} className="accent-[#91b9e8]" />
                   {label}
                 </label>
               ))}
@@ -189,11 +190,11 @@ export function Simulator() {
             </p>
           )}
           <div className="mt-auto flex gap-2 pt-5">
-            <button type="button" onClick={run} disabled={running} className="inline-flex h-10 items-center gap-2 rounded-sm bg-accent px-4 text-[14px] font-medium text-white hover:bg-[#4079ff] disabled:cursor-wait disabled:opacity-60">
+            <button type="button" onClick={run} disabled={running} className="inline-flex h-10 items-center gap-2 rounded-sm btn-primary px-4 text-[14px] disabled:cursor-wait disabled:opacity-60">
               <Play size={14} aria-hidden="true" />
               {running ? "Running" : events.length ? "Run again" : "Run simulation"}
             </button>
-            <button type="button" onClick={reset} disabled={running || !events.length} className="inline-flex h-10 items-center gap-2 rounded-sm border border-line-strong px-4 text-[14px] hover:bg-raised disabled:opacity-40">
+            <button type="button" onClick={reset} disabled={running || !events.length} className="btn-ghost inline-flex h-10 items-center gap-2 rounded-sm px-4 text-[14px] disabled:opacity-40">
               <RotateCcw size={14} aria-hidden="true" />
               Reset
             </button>
@@ -202,13 +203,13 @@ export function Simulator() {
       </section>
 
       {/* Workspace */}
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
-        <section aria-label="Execution terminal" className="flex min-h-[420px] flex-col overflow-hidden rounded-md border border-line bg-panel">
+      <div className="grid gap-6 lg:grid-cols-2 xl:contents">
+        <section aria-label="Execution terminal" className="flex min-h-[420px] flex-col self-start overflow-hidden rounded-lg border border-line bg-panel xl:order-3 xl:col-span-2 2xl:sticky 2xl:top-24 2xl:col-span-1 2xl:h-[calc(100dvh-8rem)]">
           <div className="flex items-center justify-between border-b border-line px-4 py-2.5">
             <span className="caption">Execution log</span>
             <span className="font-mono text-[11px] text-dim">{events.length} events, elapsed ms</span>
           </div>
-          <div ref={termRef} tabIndex={0} role="log" aria-live="off" aria-label="Simulation events" className="h-[420px] flex-1 overflow-y-auto px-4 py-3 font-mono text-[12px] leading-[1.7] lg:h-auto lg:max-h-[620px]">
+          <div ref={termRef} tabIndex={0} role="log" aria-live="off" aria-label="Simulation events" className="h-[420px] flex-1 overflow-y-auto px-4 py-3 font-mono text-[12px] leading-[1.7] lg:h-auto lg:max-h-[620px] xl:max-h-[440px] 2xl:max-h-none">
             {events.length === 0 ? (
               <p className="text-dim">No run yet. Every line that appears here is emitted by the simulation code as it executes.</p>
             ) : (
@@ -223,10 +224,10 @@ export function Simulator() {
           </div>
         </section>
 
-        <div className="space-y-6">
+        <div className="min-w-0 space-y-6 xl:order-2">
           <section aria-label="Progress" className="rounded-md border border-line p-4">
             <p className="caption">Execution progress</p>
-            <ol className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            <ol className="mt-3 grid grid-cols-2 gap-x-4 gap-y-1.5 sm:grid-cols-4 lg:grid-cols-2 2xl:grid-cols-4">
               {STAGES.map((s) => {
                 const done = reached.includes(s.id);
                 const now = stage === s.id && running;
@@ -258,22 +259,22 @@ export function Simulator() {
               </div>
             </section>
           )}
+      {shor && shor.sequence.length > 0 && (
+            <section aria-label="Periodic sequence" className="rounded-md border border-line p-4">
+              <p className="caption">f(x) = {shor.a}^x mod {N}, first {shor.sequence.length} values</p>
+              <div className="mt-3 flex flex-wrap gap-1 font-mono text-[12px]">
+                {shor.sequence.map((v, x) => (
+                  <span key={x} title={`x = ${x}`} className={`min-w-[38px] rounded-xs border px-1.5 py-1 text-center ${shor.r && x % shor.r === 0 ? "border-accent/60 text-fg" : "border-line text-muted"}`}>
+                    {v}
+                  </span>
+                ))}
+              </div>
+              {shor.r && <p className="mt-2 text-[12px] text-muted">Outlined values mark x = 0, r, 2r, … with r = {shor.r}. The sequence repeats from each of them.</p>}
+            </section>
+          )}
         </div>
       </div>
-
-      {shor && shor.sequence.length > 0 && (
-        <section aria-label="Periodic sequence" className="rounded-md border border-line p-4">
-          <p className="caption">f(x) = {shor.a}^x mod {N}, first {shor.sequence.length} values</p>
-          <div className="mt-3 flex flex-wrap gap-1 font-mono text-[12px]">
-            {shor.sequence.map((v, x) => (
-              <span key={x} title={`x = ${x}`} className={`min-w-[38px] rounded-xs border px-1.5 py-1 text-center ${shor.r && x % shor.r === 0 ? "border-accent/60 text-fg" : "border-line text-muted"}`}>
-                {v}
-              </span>
-            ))}
-          </div>
-          {shor.r && <p className="mt-2 text-[12px] text-muted">Outlined values mark x = 0, r, 2r, … with r = {shor.r}. The sequence repeats from each of them.</p>}
-        </section>
-      )}
+      </div>
 
       {(classical || shor) && <Comparison N={N} n={n} classical={classical} shor={shor} />}
     </div>

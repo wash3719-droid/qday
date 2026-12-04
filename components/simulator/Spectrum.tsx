@@ -10,11 +10,11 @@ export function Spectrum({ spectrum, peaks, Q, y, r }: { spectrum: number[]; pea
   return (
     <div>
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Probability of each measurement outcome after the quantum Fourier transform">
-        <line x1={L} x2={W} y1={H - B} y2={H - B} stroke="#2b3038" />
-        <path d={d} stroke="#2f6bff" strokeWidth={Math.max(1, bw * 0.9)} fill="none" />
+        <line x1={L} x2={W} y1={H - B} y2={H - B} stroke="#30343c" />
+        <path d={d} stroke="#91b9e8" strokeWidth={Math.max(1, bw * 0.9)} fill="none" />
         {mark !== null && <path d={`M${mark} 4v${H - B - 4}`} stroke="#c99a45" strokeDasharray="3 3" strokeWidth="1" />}
         {[0, 0.25, 0.5, 0.75, 1].map((f) => (
-          <text key={f} x={L + f * (W - L)} y={H - 6} fill="#858994" fontSize="10.5" fontFamily="var(--font-mono)" textAnchor={f === 0 ? "start" : f === 1 ? "end" : "middle"}>
+          <text key={f} x={L + f * (W - L)} y={H - 6} fill="#8b929c" fontSize="10.5" fontFamily="var(--font-mono)" textAnchor={f === 0 ? "start" : f === 1 ? "end" : "middle"}>
             {f === 0 ? "y = 0" : f === 1 ? `Q = ${Q.toLocaleString("en-US")}` : `${f}Q`}
           </text>
         ))}

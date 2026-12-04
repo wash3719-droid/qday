@@ -5,7 +5,7 @@ import { METHODOLOGY, REPORT_DISCLAIMER } from "./methodology";
 const RGB: Record<ClassificationCode, [number, number, number]> = {
   exposed: [168, 118, 28],
   not_observed: [46, 125, 90],
-  pq_verified: [47, 107, 255],
+  pq_verified: [70, 120, 180],
   insufficient_data: [95, 99, 110],
   not_applicable: [95, 99, 110],
 };
@@ -72,7 +72,7 @@ export async function reportPdf(r: ScanResult): Promise<Blob> {
   // Branded header band
   doc.setFillColor(8, 9, 11).rect(0, 0, W, 78, "F");
   doc.setDrawColor(245).setLineWidth(1.4).rect(M, 30, 13, 13);
-  doc.setDrawColor(47, 107, 255).setLineWidth(1.8).line(M + 9, 39, M + 17, 47);
+  doc.setDrawColor(145, 185, 232).setLineWidth(1.8).line(M + 9, 39, M + 17, 47);
   doc.setFont("courier", "bold").setFontSize(15).setTextColor(245);
   doc.text("Q D A Y", M + 26, 43);
   doc.setFont("courier", "normal").setFontSize(9).setTextColor(160);

@@ -27,9 +27,9 @@ export function bucketize(items: TxItem[]): { buckets: Bucket[]; unit: "day" | "
 }
 
 const SERIES = [
-  { key: "in", label: "Incoming", color: "#2f6bff" },
+  { key: "in", label: "Incoming", color: "#91b9e8" },
   { key: "out", label: "Outgoing", color: "#c99a45" },
-  { key: "other", label: "Other / direction not reported", color: "#5b5f69" },
+  { key: "other", label: "Other / direction not reported", color: "#565d67" },
 ] as const;
 
 export function ActivityChart({ items }: { items: TxItem[] }) {
@@ -52,14 +52,14 @@ export function ActivityChart({ items }: { items: TxItem[] }) {
       <div className="h-44" role="img" aria-label={`Bar chart of ${items.length - undated} retrieved transactions per ${unit}`}>
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={buckets} margin={{ top: 4, right: 28, bottom: 0, left: -18 }} barCategoryGap={buckets.length > 20 ? 1 : "20%"}>
-            <CartesianGrid stroke="#1d2026" vertical={false} />
-            <XAxis dataKey="key" tick={{ fill: "#858994", fontSize: 11, fontFamily: "var(--font-mono)" }} tickLine={false} axisLine={{ stroke: "#2b3038" }} minTickGap={28} />
-            <YAxis allowDecimals={false} tick={{ fill: "#858994", fontSize: 11, fontFamily: "var(--font-mono)" }} tickLine={false} axisLine={false} width={48} />
+            <CartesianGrid stroke="#24272e" vertical={false} />
+            <XAxis dataKey="key" tick={{ fill: "#8b929c", fontSize: 11, fontFamily: "var(--font-mono)" }} tickLine={false} axisLine={{ stroke: "#30343c" }} minTickGap={28} />
+            <YAxis allowDecimals={false} tick={{ fill: "#8b929c", fontSize: 11, fontFamily: "var(--font-mono)" }} tickLine={false} axisLine={false} width={48} />
             <Tooltip
               cursor={{ fill: "rgba(255,255,255,0.04)" }}
-              contentStyle={{ background: "#101216", border: "1px solid #2b3038", borderRadius: 3, fontSize: 12, color: "#f5f5f5" }}
-              labelStyle={{ fontFamily: "var(--font-mono)", color: "#858994", marginBottom: 4 }}
-              itemStyle={{ color: "#f5f5f5", padding: 0 }}
+              contentStyle={{ background: "#101216", border: "1px solid #30343c", borderRadius: 3, fontSize: 12, color: "#f4f4f5" }}
+              labelStyle={{ fontFamily: "var(--font-mono)", color: "#8b929c", marginBottom: 4 }}
+              itemStyle={{ color: "#f4f4f5", padding: 0 }}
             />
             {used.map((s) => (
               <Bar key={s.key} dataKey={s.key} name={s.label} stackId="a" fill={s.color} maxBarSize={28} isAnimationActive={false} />

@@ -98,9 +98,11 @@ types/            shared TypeScript types
 tests/            vitest unit and live tests
 ```
 
-Stack: Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, Recharts, lucide-react, viem, @noble/curves, @noble/hashes, @noble/post-quantum, @scure/base, jsPDF, fast-xml-parser, zod. Fonts (IBM Plex) are self-hosted through Fontsource, so the browser makes no third-party requests.
+Stack: Next.js 16 (App Router, Cache Components), TypeScript, Tailwind CSS 4, Recharts, lucide-react, Framer Motion, viem, @noble/curves, @noble/hashes, @noble/post-quantum, @scure/base, jsPDF, fast-xml-parser, zod. Fonts (Geist and Geist Mono) are self-hosted through Fontsource, so the browser makes no third-party requests.
 
-Framer Motion from the original stack list is not used: the interface has no animation that needed it.
+Framer Motion is used sparingly (result and error reveals); most motion is CSS, and the hero visualization is a Canvas 2D animation in `components/home/QuantumField.tsx`. Design tokens live in `app/globals.css`.
+
+`/api/scan?stream=1` returns NDJSON: one line as each server stage completes, then the result. The scan step list in the UI is driven by those events.
 
 Security headers (CSP, HSTS, frame denial, nosniff, referrer and permissions policies) are set in `next.config.ts`.
 

@@ -57,13 +57,13 @@ export function StatusIndicator() {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-label={`System status: ${label}`}
-        className="flex h-8 items-center gap-2 rounded-sm border border-line px-2.5 text-[12px] text-muted hover:border-line-strong hover:text-fg"
+        className="flex h-9 items-center gap-2 rounded-sm px-2.5 font-mono text-[11px] uppercase tracking-wider text-muted hover:bg-raised hover:text-fg"
       >
         <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
         <span className="hidden lg:inline">{state.kind === "ok" ? (state.data.status === "operational" ? "Operational" : state.data.status === "degraded" ? "Degraded" : "Down") : state.kind === "checking" ? "Checking" : "Unknown"}</span>
       </button>
       {open && (
-        <div role="dialog" aria-label="System status" className="absolute right-0 top-10 z-40 w-72 rounded-md border border-line-strong bg-panel p-4 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
+        <div role="dialog" aria-label="System status" className="q-enter absolute right-0 top-11 z-40 w-72 rounded-md border border-line-strong bg-panel p-4 shadow-[0_12px_32px_rgba(0,0,0,0.5)]">
           <p className="text-[13px] font-medium">{label}</p>
           {state.kind === "ok" ? (
             <>

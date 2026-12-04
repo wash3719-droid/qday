@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { AlertTriangle, Check, Copy, Download, FileUp, KeyRound, Lock, Unlock, Upload } from "lucide-react";
+import { AlertTriangle, Check, Copy, Download, FileUp, KeyRound, Lock, ShieldCheck, Unlock, Upload } from "lucide-react";
 import { downloadBlob, safeName } from "@/lib/download";
 import {
   armor, dearmor, decrypt, encrypt, exportKey, fingerprint, generateKeyPair, importKey, publicFromSecret, toBase64,
@@ -16,8 +16,8 @@ type Output =
   | { kind: "text"; text: string }
   | { kind: "file"; blob: Blob; name: string; mime: string };
 
-const BTN = "inline-flex h-9 items-center gap-2 rounded-sm border border-line-strong px-3 text-[13px] text-fg hover:bg-raised disabled:cursor-not-allowed disabled:opacity-45";
-const PRIMARY = "inline-flex h-10 items-center gap-2 rounded-sm bg-accent px-4 text-[14px] font-medium text-white hover:bg-[#4079ff] disabled:cursor-not-allowed disabled:opacity-50";
+const BTN = "btn-ghost inline-flex h-9 items-center gap-2 rounded-sm px-3 text-[13px] disabled:cursor-not-allowed disabled:opacity-45";
+const PRIMARY = "inline-flex h-10 items-center gap-2 rounded-sm btn-primary px-4 text-[14px] disabled:cursor-not-allowed disabled:opacity-50";
 const AREA = "w-full rounded-sm border border-line-strong bg-panel p-3 font-mono text-[12.5px] leading-relaxed text-fg placeholder:font-sans placeholder:text-[13px] placeholder:text-dim focus:border-accent focus:outline-none";
 const size = (n: number) => (n < 1024 ? `${n} B` : n < 1048576 ? `${(n / 1024).toFixed(1)} KB` : `${(n / 1048576).toFixed(2)} MB`);
 const message = (err: unknown) => (err instanceof VaultError ? err.message : `Unexpected error: ${(err as Error)?.message ?? err}`);
@@ -175,9 +175,14 @@ export function Vault() {
   const canDecrypt = !!own && !busy && (!!cipherFile || cipherText.trim().length > 0);
 
   return (
-    <div className="grid gap-6 lg:grid-cols-[360px_minmax(0,1fr)]">
+    <div>
+      <p className="mb-6 flex items-start gap-2.5 text-[13px] leading-relaxed text-muted">
+        <ShieldCheck size={15} strokeWidth={1.5} className="mt-0.5 shrink-0 text-ok" aria-hidden="true" />
+        <span><span className="text-fg">Local only.</span> Keys, messages and files are processed in this tab and are not sent to a server.</span>
+      </p>
+    <div className="grid gap-6 lg:grid-cols-[340px_minmax(0,1fr)] 2xl:grid-cols-[380px_minmax(0,1fr)]">
       {/* Keys */}
-      <section aria-label="Keys" className="self-start rounded-md border border-line">
+      <section aria-label="Keys" className="self-start rounded-lg border border-line">
         <div className="border-b border-line px-5 py-3.5">
           <h2 className="flex items-center gap-2 text-[15px] font-medium"><KeyRound size={15} aria-hidden="true" />Your key pair</h2>
         </div>
@@ -220,7 +225,7 @@ export function Vault() {
                   <span>The exported file is not password-protected. Anyone who obtains it can decrypt everything sent to this key. Store it offline or in a password manager, and never send it to anyone.</span>
                 </div>
                 <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-[12px] text-muted">
-                  <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} className="mt-0.5 accent-[#2f6bff]" />
+                  <input type="checkbox" checked={ack} onChange={(e) => setAck(e.target.checked)} className="mt-0.5 accent-[#91b9e8]" />
                   I understand the private key file is unencrypted and I am responsible for keeping it safe.
                 </label>
                 <button type="button" disabled={!ack} className={`${BTN} mt-3`} onClick={() => downloadBlob(new Blob([exportKey("private", own.secret, own.created)], { type: "application/json" }), `qvault-PRIVATE-${own.pub.fingerprint.replace(/ /g, "").slice(0, 8)}.json`)}>
@@ -234,7 +239,7 @@ export function Vault() {
       </section>
 
       {/* Workspace */}
-      <section aria-label="Encrypt and decrypt" className="rounded-md border border-line">
+      <section aria-label="Encrypt and decrypt" className="rounded-lg border border-line">
         <div role="tablist" aria-label="Operation" className="flex border-b border-line">
           {(["encrypt", "decrypt"] as const).map((t) => (
             <button key={t} role="tab" id={`tab-${t}`} aria-selected={tab === t} aria-controls={`panel-${t}`} type="button"
@@ -349,6 +354,7 @@ export function Vault() {
           )}
         </div>
       </section>
+    </div>
     </div>
   );
 }
